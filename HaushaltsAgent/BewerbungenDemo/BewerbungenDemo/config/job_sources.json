@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Deloitte Karriere",
+    "type": "successfactors",
+    "url": "https://jobs.deloitte.de/search/?q=AI&searchby=distance&d=15",
+    "company": "Deloitte"
+  },
+  {
+    "name": "EY Karriere",
+    "type": "successfactors",
+    "url": "https://careers.ey.com/ey/search/?q=AI&locationsearch=Germany",
+    "company": "EY"
+  },
+  {
+    "name": "adesso Karriere",
+    "type": "successfactors",
+    "url": "https://jobs.adesso-group.com/search/?q=Generative+AI&locationsearch=",
+    "company": "adesso"
+  },
+  {
+    "name": "Bosch Karriere",
+    "type": "smartrecruiters",
+    "url": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=100&q=generative%20AI&country=de",
+    "company": "Bosch",
+    "company_id": "BoschGroup"
+  },
+  {
+    "name": "appliedAI Karriere",
+    "type": "personio_xml",
+    "url": "https://appliedai.jobs.personio.de/xml",
+    "company": "appliedAI",
+    "job_base": "https://appliedai.jobs.personio.de/job/"
+  },
+  {
+    "name": "Devoteam Karriere",
+    "type": "smartrecruiters",
+    "url": "https://api.smartrecruiters.com/v1/companies/Devoteam/postings?limit=100&q=AI&country=de",
+    "company": "Devoteam",
+    "company_id": "Devoteam"
+  },
+  {
+    "name": "iteratec Karriere",
+    "type": "rexx",
+    "url": "https://jobs.iteratec.com/",
+    "company": "iteratec"
+  },
+  {
+    "name": "MHP Karriere",
+    "type": "page_only",
+    "url": "https://jobs.mhp.com/index.php?ac=search_result&search_criterion_keyword=AI&search_criterion_channel%5B%5D=88&btn_dosearch=1",
+    "company": "MHP"
+  }
+]

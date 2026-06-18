@@ -1,0 +1,294 @@
+{
+  "abos": [
+    {
+      "payee_normalized": "hausverwaltung sonnenblick gmbh",
+      "display_name": "Hausverwaltung Sonnenblick",
+      "category": "Miete & Wohnen",
+      "rhythm": "monthly",
+      "amount": -780.0,
+      "occurrences": 12,
+      "first_date": "2025-07-01",
+      "last_date": "2026-06-01",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 9360.0,
+      "next_expected_date": "2026-07-02",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "max mustermann",
+      "display_name": "Max Mustermann",
+      "category": "Sparen & Anlage",
+      "rhythm": "monthly",
+      "amount": -211.54,
+      "occurrences": 13,
+      "first_date": "2025-06-28",
+      "last_date": "2026-05-28",
+      "median_interval_days": 30.0,
+      "estimated_yearly_cost": 2538.46,
+      "next_expected_date": "2026-06-27",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000",
+        "DE45370400440532013001"
+      ]
+    },
+    {
+      "payee_normalized": "stadtwerke musterstadt gmbh",
+      "display_name": "Stadtwerke Musterstadt",
+      "category": "Miete & Wohnen",
+      "rhythm": "monthly",
+      "amount": -75.42,
+      "occurrences": 12,
+      "first_date": "2025-07-04",
+      "last_date": "2026-06-02",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 905.0,
+      "next_expected_date": "2026-07-02",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "huk coburg versicherung",
+      "display_name": "Huk Coburg Versicherung",
+      "category": "Versicherung",
+      "rhythm": "monthly",
+      "amount": -64.9,
+      "occurrences": 12,
+      "first_date": "2025-06-15",
+      "last_date": "2026-05-15",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 778.8,
+      "next_expected_date": "2026-06-15",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "verkehrsverbund musterstadt",
+      "display_name": "Verkehrsverbund Musterstadt",
+      "category": "Mobilitaet",
+      "rhythm": "monthly",
+      "amount": -58.0,
+      "occurrences": 12,
+      "first_date": "2025-06-28",
+      "last_date": "2026-05-28",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 696.0,
+      "next_expected_date": "2026-06-28",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "deutsche bahn ag",
+      "display_name": "Deutsche Bahn",
+      "category": "Mobilitaet",
+      "rhythm": "monthly",
+      "amount": -49.0,
+      "occurrences": 12,
+      "first_date": "2025-07-03",
+      "last_date": "2026-06-03",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 588.0,
+      "next_expected_date": "2026-07-03",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE78370400440532013002"
+      ]
+    },
+    {
+      "payee_normalized": "telekom deutschland gmbh",
+      "display_name": "Telekom Deutschland",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -39.99,
+      "occurrences": 12,
+      "first_date": "2025-07-06",
+      "last_date": "2026-06-06",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 479.88,
+      "next_expected_date": "2026-07-06",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "clever fit musterstadt gmbh",
+      "display_name": "Clever Fit Musterstadt",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -29.9,
+      "occurrences": 12,
+      "first_date": "2025-07-01",
+      "last_date": "2026-06-02",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 358.8,
+      "next_expected_date": "2026-07-03",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "debeka krankenversicherung",
+      "display_name": "Debeka Krankenversicherung",
+      "category": "Versicherung",
+      "rhythm": "monthly",
+      "amount": -22.0,
+      "occurrences": 12,
+      "first_date": "2025-07-12",
+      "last_date": "2026-06-12",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 264.0,
+      "next_expected_date": "2026-07-13",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE78370400440532013002"
+      ]
+    },
+    {
+      "payee_normalized": "arag versicherung ag",
+      "display_name": "Arag Versicherung",
+      "category": "Versicherung",
+      "rhythm": "monthly",
+      "amount": -15.5,
+      "occurrences": 12,
+      "first_date": "2025-07-12",
+      "last_date": "2026-06-12",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 186.0,
+      "next_expected_date": "2026-07-13",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE78370400440532013002"
+      ]
+    },
+    {
+      "payee_normalized": "netflix international b v",
+      "display_name": "Netflix International B V",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -12.99,
+      "occurrences": 12,
+      "first_date": "2025-06-19",
+      "last_date": "2026-05-16",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 155.88,
+      "next_expected_date": "2026-06-15",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "spotify ab",
+      "display_name": "Spotify Ab",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -9.99,
+      "occurrences": 12,
+      "first_date": "2025-06-19",
+      "last_date": "2026-05-19",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 119.88,
+      "next_expected_date": "2026-06-19",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "amazon media eu s a r l",
+      "display_name": "Amazon Media Eu S",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -8.99,
+      "occurrences": 12,
+      "first_date": "2025-06-20",
+      "last_date": "2026-05-24",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 107.88,
+      "next_expected_date": "2026-06-24",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "disney plus",
+      "display_name": "Disney Plus",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -8.99,
+      "occurrences": 12,
+      "first_date": "2025-06-25",
+      "last_date": "2026-05-26",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 107.88,
+      "next_expected_date": "2026-06-25",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE78370400440532013002"
+      ]
+    },
+    {
+      "payee_normalized": "allianz versicherungs ag",
+      "display_name": "Allianz Versicherungs",
+      "category": "Versicherung",
+      "rhythm": "monthly",
+      "amount": -8.5,
+      "occurrences": 12,
+      "first_date": "2025-06-15",
+      "last_date": "2026-05-15",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 102.0,
+      "next_expected_date": "2026-06-15",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE12370400440532013000"
+      ]
+    },
+    {
+      "payee_normalized": "apple distribution international",
+      "display_name": "Apple Distribution International",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -2.99,
+      "occurrences": 12,
+      "first_date": "2025-06-25",
+      "last_date": "2026-05-26",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 35.88,
+      "next_expected_date": "2026-06-25",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE78370400440532013002"
+      ]
+    }
+  ],
+  "total_monthly_cost": 1398.7
+}

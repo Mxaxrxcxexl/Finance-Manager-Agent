@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stellen finden"
+  short_description: "Findet und bewertet passende Stellen im HITL-Loop"
+  default_prompt: "Führe Phase 1 der Bewerbungspipeline aus: passende Stellen suchen, deduplizieren, bewerten und mir zur Entscheidung vorlegen."

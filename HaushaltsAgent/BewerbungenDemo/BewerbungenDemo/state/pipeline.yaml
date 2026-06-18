@@ -1,0 +1,33 @@
+version: 1
+active_phase: 1
+phases:
+  "1":
+    name: Stellen finden
+    status: collecting_input
+    iteration: 0
+    human_approval: null
+  "2":
+    name: Stellen auswählen
+    status: not_started
+    iteration: 0
+    human_approval: null
+  "3":
+    name: Unterlagen erstellen
+    status: not_started
+    iteration: 0
+    human_approval: null
+  "4":
+    name: Bewerbungen versenden
+    status: not_started
+    iteration: 0
+    human_approval: null
+  "5":
+    name: Eingang prüfen
+    status: not_started
+    iteration: 0
+    human_approval: null
+  "6":
+    name: Gespräch simulieren
+    status: not_started
+    iteration: 0
+    human_approval: null

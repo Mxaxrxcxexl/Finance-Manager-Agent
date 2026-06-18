@@ -1,0 +1,20 @@
+{
+  "_comment": "Steuert die Kategorisierung sowie die KI-Funktionen im Reiter 'Empfehlungen' (Spar-Empfehlungen, Geldanlage-Hinweise, Chatbot). provider: 'anthropic', 'openai', 'gemini' (Google Gemini), 'ollama' (lokales Modell ueber die OpenAI-kompatible Ollama-API) oder 'none' (= keine KI-Aufrufe, nur regelbasierte Funktionen). Der API-Key wird NIEMALS hier eingetragen, sondern aus der .env geladen (siehe api_key_env/openai_api_key_env/gemini_api_key_env). Der Provider kann auch ohne Aenderung dieser Datei ueber die Umgebungsvariable LLM_PROVIDER in der .env umgestellt werden.",
+  "provider": "anthropic",
+  "model": "claude-haiku-4-5-20251001",
+  "api_key_env": "ANTHROPIC_API_KEY",
+  "openai_model": "gpt-4o-mini",
+  "openai_api_key_env": "OPENAI_API_KEY",
+  "gemini_model": "gemini-1.5-flash",
+  "gemini_api_key_env": "GEMINI_API_KEY",
+  "ollama_base_url": "http://localhost:11434/v1",
+  "ollama_model": "llama3.1",
+  "chat_model": "claude-haiku-4-5-20251001",
+  "batch_size": 25,
+  "max_retries": 2,
+  "timeout_seconds": 60,
+  "use_llm": true,
+  "fallback_to_rules_on_error": true,
+  "recommendations_enabled": true,
+  "chatbot_enabled": true
+}

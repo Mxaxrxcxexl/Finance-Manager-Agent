@@ -1,0 +1,23 @@
+{
+  "_comment": "Monatsbudget pro Kategorie in EUR. 0 oder fehlende Kategorie = kein Budget gesetzt (wird im Dashboard nicht mit Fortschrittsbalken angezeigt). Werte einfach anpassen - die Datei wird vom Server bei Aenderungen ueber das Dashboard ueberschrieben.",
+  "monthly_budgets": {
+    "Miete & Wohnen": 650,
+    "Lebensmittel": 300,
+    "Freizeit & Restaurants": 150,
+    "Mobilitaet": 120,
+    "Versicherung": 80,
+    "Abo & Mitgliedschaft": 60,
+    "Gesundheit": 50,
+    "Shopping": 100,
+    "Bargeld": 50,
+    "Bildung": 0,
+    "Sonstiges": 50
+  },
+  "savings_goal": {
+    "label": "Notgroschen",
+    "target_amount": 1000,
+    "target_date": "2026-12-31",
+    "start_amount": 0,
+    "start_date": "2026-01-01"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "last_updated": "2026-06-18T08:19:52.130666+00:00",
+  "last_run": {
+    "import": {
+      "files_found": 3,
+      "files": [
+        {
+          "filename": "20260613-0532013000-umsatz.CSV",
+          "rows_total": 384,
+          "rows_new": 0,
+          "rows_duplicate": 384,
+          "rows_skipped_pending": 0,
+          "rows_skipped_invalid": 0
+        },
+        {
+          "filename": "20260613-0532013001-umsatz.CSV",
+          "rows_total": 17,
+          "rows_new": 0,
+          "rows_duplicate": 17,
+          "rows_skipped_pending": 0,
+          "rows_skipped_invalid": 0
+        },
+        {
+          "filename": "20260613-0532013002-umsatz.CSV",
+          "rows_total": 201,
+          "rows_new": 0,
+          "rows_duplicate": 201,
+          "rows_skipped_pending": 0,
+          "rows_skipped_invalid": 0
+        }
+      ],
+      "rows_total": 602,
+      "rows_new": 0,
+      "rows_duplicate": 602,
+      "rows_skipped_pending": 0,
+      "rows_skipped_invalid": 0,
+      "errors": []
+    },
+    "categorize": {
+      "processed": 0,
+      "by_source": {
+        "learned": 0,
+        "llm": 0,
+        "rule": 0,
+        "default": 0
+      },
+      "errors": []
+    },
+    "abos": {
+      "abos_found": 16,
+      "total_monthly_cost": 1398.7
+    }
+  }
+}

@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkliste Phase 1: Stellensuche</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --text: #252823;
+      --muted: #687067;
+      --line: #d8d5ca;
+      --accent: #245c4c;
+      --accent-light: #dcebe5;
+      --danger: #9c3e37;
+      --shadow: 0 14px 36px rgba(49, 53, 45, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 48px 20px 30px;
+      background: linear-gradient(135deg, #173f36, #2b6b59);
+      color: white;
+    }
+
+    header > div, main {
+      width: min(920px, 100%);
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.1;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0;
+      color: #dcebe5;
+    }
+
+    main { padding: 24px 20px 80px; }
+
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 253, 248, 0.94);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    button, .file-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button.secondary, .file-button.secondary {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    button.danger {
+      margin-left: auto;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid #d9aaa6;
+    }
+
+    .file-button input { display: none; }
+
+    #save-status {
+      align-self: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-bottom: 18px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    label, legend { font-weight: 650; }
+
+    textarea, input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      border: 1px solid #bfc4ba;
+      border-radius: 9px;
+      padding: 11px 12px;
+      background: white;
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: 3px solid rgba(36, 92, 76, 0.16);
+      border-color: var(--accent);
+    }
+
+    fieldset {
+      margin: 0 0 18px;
+      padding: 0;
+      border: 0;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 8px;
+    }
+
+    .options label {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .priority {
+      display: grid;
+      grid-template-columns: 1fr minmax(150px, 210px);
+      gap: 12px;
+      align-items: end;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      header { padding-top: 34px; }
+      section { padding: 18px; }
+      .priority { grid-template-columns: 1fr; }
+      button.danger { margin-left: 0; }
+    }
+
+    @media print {
+      body { background: white; }
+      header { padding: 20px 0; background: white; color: black; }
+      header p { color: #444; }
+      main { width: 100%; padding: 0; }
+      .toolbar { display: none; }
+      section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Checkliste Phase 1</h1>
+      <p>
+        Rahmenbedingungen für die Stellensuche. Deine Eingaben werden automatisch
+        in diesem Browser gespeichert.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button type="button" id="download">Als Markdown speichern</button>
+      <label class="file-button secondary">
+        Gespeicherte Datei laden
+        <input type="file" id="upload" accept=".json,application/json">
+      </label>
+      <button type="button" class="secondary" id="print">Drucken / PDF</button>
+      <span id="save-status" aria-live="polite">Noch keine Änderungen</span>
+      <button type="button" class="danger" id="reset">Alles leeren</button>
+    </div>
+
+    <form id="checklist">
+      <section>
+        <h2>1. Zielrollen</h2>
+        <div class="field priority">
+          <div>
+            <label for="target_roles">Gewünschte Stellenbezeichnungen</label>
+            <textarea id="target_roles" name="target_roles"></textarea>
+          </div>
+          <div>
+            <label for="target_roles_priority">Priorität</label>
+            <select id="target_roles_priority" name="target_roles_priority">
+              <option value="">Bitte wählen</option>
+              <option>Muss</option><option>Wunsch</option><option>Bonus</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="alternative_roles">Alternative Stellenbezeichnungen</label>
+          <textarea id="alternative_roles" name="alternative_roles"></textarea>
+        </div>
+        <div class="field">
+          <label for="seniority">Gewünschtes Senioritätslevel</label>
+          <input id="seniority" name="seniority" type="text">
+        </div>
+        <div class="field">
+          <label for="fields">Fachbereiche oder Branchen</label>
+          <textarea id="fields" name="fields"></textarea>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Ausbildung und Erfahrung</h2>
+        <div class="field"><label for="education">Ausbildung oder Studium</label><textarea id="education" name="education"></textarea></div>
+        <div class="field"><label for="experience">Berufserfahrung</label><textarea id="experience" name="experience"></textarea></div>
+        <div class="field"><label for="previous_roles">Bisherige Rollen und Tätigkeiten</label><textarea id="previous_roles" name="previous_roles"></textarea></div>
+        <div class="field"><label for="achievements">Besondere Projekte oder belegbare Erfolge</label><textarea id="achievements" name="achievements"></textarea></div>
+      </section>
+
+      <section>
+        <h2>3. Kenntnisse</h2>
+        <div class="field"><label for="expertise">Fachkenntnisse</label><textarea id="expertise" name="expertise"></textarea></div>
+        <div class="field"><label for="tools">Tools und Technologien</label><textarea id="tools" name="tools"></textarea></div>
+        <div class="field"><label for="languages">Sprachkenntnisse mit Niveau</label><textarea id="languages" name="languages"></textarea></div>
+        <div class="field"><label for="certificates">Zertifikate und Zusatzqualifikationen</label><textarea id="certificates" name="certificates"></textarea></div>
+      </section>
+
+      <section>
+        <h2>4. Gewünschte Aufgaben</h2>
+        <div class="field"><label for="desired_tasks">Aufgaben, die ich gerne übernehmen möchte</label><textarea id="desired_tasks" name="desired_tasks"></textarea></div>
+        <div class="field"><label for="avoid_tasks">Aufgaben, die ich vermeiden möchte</label><textarea id="avoid_tasks" name="avoid_tasks"></textarea></div>
+        <div class="field"><label for="leadership">Gewünschte Führungs- oder Personalverantwortung</label><textarea id="leadership" name="leadership"></textarea></div>
+        <div class="field"><label for="development">Gewünschte Entwicklungsmöglichkeiten</label><textarea id="development" name="development"></textarea></div>
+      </section>
+
+      <section>
+        <h2>5. Arbeitsort und Mobilität</h2>
+        <div class="field priority">
+          <div><label for="locations">Wunschorte oder Regionen</label><textarea id="locations" name="locations"></textarea></div>
+          <div>
+            <label for="locations_priority">Priorität</label>
+            <select id="locations_priority" name="locations_priority">
+              <option value="">Bitte wählen</option>
+              <option>Muss</option><option>Wunsch</option><option>Bonus</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="commute">Maximal akzeptabler Arbeitsweg</label><input id="commute" name="commute" type="text"></div>
+        <fieldset>
+          <legend>Akzeptierte Arbeitsmodelle</legend>
+          <div class="options">
+            <label><input type="checkbox" name="work_model" value="Vollständig remote"> Vollständig remote</label>
+            <label><input type="checkbox" name="work_model" value="Überwiegend remote"> Überwiegend remote</label>
+            <label><input type="checkbox" name="work_model" value="Hybrid"> Hybrid</label>
+            <label><input type="checkbox" name="work_model" value="Überwiegend vor Ort"> Überwiegend vor Ort</label>
+            <label><input type="checkbox" name="work_model" value="Vollständig vor Ort"> Vollständig vor Ort</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="relocation">Umzugsbereitschaft</label><input id="relocation" name="relocation" type="text"></div>
+        <div class="field"><label for="travel">Reisebereitschaft</label><input id="travel" name="travel" type="text"></div>
+      </section>
+
+      <section>
+        <h2>6. Beschäftigungsbedingungen</h2>
+        <fieldset>
+          <legend>Akzeptierte Beschäftigungsarten</legend>
+          <div class="options">
+            <label><input type="checkbox" name="employment_type" value="Vollzeit"> Vollzeit</label>
+            <label><input type="checkbox" name="employment_type" value="Teilzeit"> Teilzeit</label>
+            <label><input type="checkbox" name="employment_type" value="Festanstellung"> Festanstellung</label>
+            <label><input type="checkbox" name="employment_type" value="Befristet"> Befristet</label>
+            <label><input type="checkbox" name="employment_type" value="Freelance"> Freelance</label>
+            <label><input type="checkbox" name="employment_type" value="Praktikum"> Praktikum</label>
+            <label><input type="checkbox" name="employment_type" value="Werkstudent"> Werkstudent</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="weekly_hours">Gewünschte Wochenarbeitszeit</label><input id="weekly_hours" name="weekly_hours" type="text"></div>
+        <div class="field"><label for="start_date">Frühester Starttermin</label><input id="start_date" name="start_date" type="date"></div>
+        <div class="field priority">
+          <div><label for="salary">Gehaltsvorstellung oder Untergrenze</label><input id="salary" name="salary" type="text"></div>
+          <div>
+            <label for="salary_priority">Priorität</label>
+            <select id="salary_priority" name="salary_priority">
+              <option value="">Bitte wählen</option>
+              <option>Muss</option><option>Wunsch</option><option>Bonus</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="work_authorization">Arbeitserlaubnis oder relevante Einschränkungen</label><textarea id="work_authorization" name="work_authorization"></textarea></div>
+      </section>
+
+      <section>
+        <h2>7. Unternehmen</h2>
+        <div class="field"><label for="company_size">Bevorzugte Unternehmensgröße</label><input id="company_size" name="company_size" type="text"></div>
+        <div class="field"><label for="company_types">Bevorzugte Unternehmensarten</label><textarea id="company_types" name="company_types"></textarea></div>
+        <div class="field"><label for="preferred_industries">Bevorzugte Branchen</label><textarea id="preferred_industries" name="preferred_industries"></textarea></div>
+        <div class="field"><label for="culture">Gewünschte Unternehmenskultur</label><textarea id="culture" name="culture"></textarea></div>
+        <div class="field"><label for="benefits">Wichtige Benefits</label><textarea id="benefits" name="benefits"></textarea></div>
+      </section>
+
+      <section>
+        <h2>8. Ausschlusskriterien</h2>
+        <p class="hint">Diese Angaben werden als harte Ausschlusskriterien behandelt.</p>
+        <div class="field"><label for="excluded_roles">Ausgeschlossene Rollen oder Aufgaben</label><textarea id="excluded_roles" name="excluded_roles"></textarea></div>
+        <div class="field"><label for="excluded_industries">Ausgeschlossene Branchen</label><textarea id="excluded_industries" name="excluded_industries"></textarea></div>
+        <div class="field"><label for="excluded_companies">Ausgeschlossene Unternehmen</label><textarea id="excluded_companies" name="excluded_companies"></textarea></div>
+        <div class="field"><label for="excluded_conditions">Nicht akzeptable Arbeitsmodelle oder Vertragsarten</label><textarea id="excluded_conditions" name="excluded_conditions"></textarea></div>
+        <div class="field"><label for="no_gos">Sonstige No-Gos</label><textarea id="no_gos" name="no_gos"></textarea></div>
+      </section>
+
+      <section>
+        <h2>9. Suchstrategie</h2>
+        <div class="field"><label for="sources">Bevorzugte Stellenportale oder Quellen</label><textarea id="sources" name="sources"></textarea></div>
+        <div class="field"><label for="target_companies">Unternehmen, bei denen gezielt gesucht werden soll</label><textarea id="target_companies" name="target_companies"></textarea></div>
+        <div class="field"><label for="freshness">Maximales Alter einer Stellenanzeige in Tagen</label><input id="freshness" name="freshness" type="number" min="1" value="30"></div>
+        <div class="field"><label for="results_per_round">Gewünschte Vorschläge pro Suchrunde</label><input id="results_per_round" name="results_per_round" type="number" min="1" value="15"></div>
+      </section>
+
+      <section>
+        <h2>10. Freie Hinweise</h2>
+        <div class="field"><label for="notes">Weitere Wünsche oder Informationen</label><textarea id="notes" name="notes"></textarea></div>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bewerbungspipeline.phase1.checkliste.v1";
+    const form = document.getElementById("checklist");
+    const status = document.getElementById("save-status");
+
+    function readForm() {
+      const data = {};
+      for (const element of form.elements) {
+        if (!element.name) continue;
+        if (element.type === "checkbox") {
+          data[element.name] ??= [];
+          if (element.checked) data[element.name].push(element.value);
+        } else {
+          data[element.name] = element.value;
+        }
+      }
+      return data;
+    }
+
+    function fillForm(data) {
+      for (const element of form.elements) {
+        if (!element.name) continue;
+        if (element.type === "checkbox") {
+          element.checked = Array.isArray(data[element.name])
+            && data[element.name].includes(element.value);
+        } else if (data[element.name] !== undefined) {
+          element.value = data[element.name];
+        }
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(readForm()));
+      status.textContent = `Automatisch gespeichert: ${new Date().toLocaleTimeString("de-DE", {
+        hour: "2-digit", minute: "2-digit"
+      })}`;
+    }
+
+    function asMarkdown(data) {
+      const labels = {};
+      for (const element of form.elements) {
+        if (!element.name || labels[element.name]) continue;
+        const label = element.id
+          ? document.querySelector(`label[for="${element.id}"]`)
+          : null;
+        labels[element.name] = label?.textContent.trim()
+          || element.closest("fieldset")?.querySelector("legend")?.textContent.trim()
+          || element.name;
+      }
+
+      const sections = [
+        ["Zielrollen", ["target_roles", "target_roles_priority", "alternative_roles", "seniority", "fields"]],
+        ["Ausbildung und Erfahrung", ["education", "experience", "previous_roles", "achievements"]],
+        ["Kenntnisse", ["expertise", "tools", "languages", "certificates"]],
+        ["Gewünschte Aufgaben", ["desired_tasks", "avoid_tasks", "leadership", "development"]],
+        ["Arbeitsort und Mobilität", ["locations", "locations_priority", "commute", "work_model", "relocation", "travel"]],
+        ["Beschäftigungsbedingungen", ["employment_type", "weekly_hours", "start_date", "salary", "salary_priority", "work_authorization"]],
+        ["Unternehmen", ["company_size", "company_types", "preferred_industries", "culture", "benefits"]],
+        ["Ausschlusskriterien", ["excluded_roles", "excluded_industries", "excluded_companies", "excluded_conditions", "no_gos"]],
+        ["Suchstrategie", ["sources", "target_companies", "freshness", "results_per_round"]],
+        ["Freie Hinweise", ["notes"]]
+      ];
+
+      const lines = [
+        "# Stellencheckliste Phase 1",
+        "",
+        `Gespeichert am: ${new Date().toLocaleString("de-DE")}`,
+        ""
+      ];
+
+      for (const [heading, fields] of sections) {
+        lines.push(`## ${heading}`, "");
+        for (const name of fields) {
+          const value = Array.isArray(data[name]) ? data[name].join(", ") : data[name];
+          lines.push(`**${labels[name] || name}:**`, "", value || "_Nicht angegeben_", "");
+        }
+      }
+      return lines.join("\n");
+    }
+
+    let saveTimer;
+    form.addEventListener("input", () => {
+      status.textContent = "Speichert …";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveLocal, 250);
+    });
+
+    document.getElementById("download").addEventListener("click", async () => {
+      const markdown = asMarkdown(readForm());
+      saveLocal();
+
+      if ("showSaveFilePicker" in window) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "Stellencheckliste.md",
+            types: [{
+              description: "Markdown-Datei",
+              accept: { "text/markdown": [".md"] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(markdown);
+          await writable.close();
+          status.textContent = "Stellencheckliste.md gespeichert";
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") {
+            status.textContent = "Speichern abgebrochen";
+            return;
+          }
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(markdown);
+        status.textContent = "Markdown in die Zwischenablage kopiert";
+        alert(
+          "Dieser Browser darf lokale Webseiten nicht direkt als Datei speichern. " +
+          "Die ausgefüllte Stellencheckliste wurde deshalb in die Zwischenablage kopiert."
+        );
+      } catch {
+        status.textContent = "Automatisch im Browser gespeichert";
+        alert(
+          "Die Eingaben bleiben in diesem Browser gespeichert. Ein direkter Datei-Export " +
+          "wird bei lokalen Seiten von diesem Browser nicht unterstützt."
+        );
+      }
+    });
+
+    document.getElementById("upload").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const payload = JSON.parse(await file.text());
+        if (payload.format !== "bewerbungspipeline-phase-1" || !payload.data) {
+          throw new Error("Unbekanntes Dateiformat");
+        }
+        fillForm(payload.data);
+        saveLocal();
+        status.textContent = "Datei erfolgreich geladen";
+      } catch (error) {
+        alert(`Die Datei konnte nicht geladen werden: ${error.message}`);
+      }
+      event.target.value = "";
+    });
+
+    document.getElementById("print").addEventListener("click", () => window.print());
+
+    document.getElementById("reset").addEventListener("click", () => {
+      if (!confirm("Wirklich alle Eingaben dieser Checkliste löschen?")) return;
+      form.reset();
+      localStorage.removeItem(STORAGE_KEY);
+      status.textContent = "Alle Eingaben wurden gelöscht";
+    });
+
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      try {
+        fillForm(JSON.parse(stored));
+        status.textContent = "Gespeicherte Eingaben geladen";
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Manager</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Finance Manager</h1>
+      <select id="account-select"></select>
+      <span id="last-updated" class="last-updated">Noch nicht aktualisiert</span>
+    </div>
+    <div class="topbar-right">
+      <button id="refresh-btn" class="btn btn-primary">
+        <span class="spinner" id="refresh-spinner" hidden></span>
+        <span id="refresh-label">Aktualisieren</span>
+      </button>
+      <button id="theme-toggle" class="btn btn-ghost" title="Dark Mode umschalten">🌙</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="welcome">Welcome</button>
+    <button class="tab-btn" data-tab="overview">Übersicht</button>
+    <button class="tab-btn" data-tab="history">Verlauf</button>
+    <button class="tab-btn" data-tab="abos">Abos &amp; Verträge</button>
+    <button class="tab-btn" data-tab="transactions">Buchungen</button>
+    <button class="tab-btn" data-tab="empfehlungen">Empfehlungen</button>
+    <button class="tab-btn" data-tab="myfinances">MyFinances</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- WELCOME -->
+    <section id="tab-welcome" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Willkommen bei Finance Manager</h2>
+      </div>
+      <div class="welcome-video-wrap">
+        <video id="welcome-video" controls preload="metadata" poster="media/welcome_poster.png">
+          <source src="media/welcome.mp4" type="video/mp4">
+          Dein Browser unterstützt das Video-Element nicht.
+        </video>
+      </div>
+      <p class="welcome-hint">Ein kurzer Überblick (ca. 30 Sekunden) über alle Funktionen: Übersicht &amp; Verlauf, Abos &amp; Buchungen, MyFinances und Empfehlungen/KI.</p>
+    </section>
+
+    <!-- ÜBERSICHT -->
+    <section id="tab-overview" class="tab-panel">
+      <div class="panel-header">
+        <h2>Übersicht</h2>
+        <select id="overview-month"></select>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-clickable" id="kpi-income-card">
+          <div class="kpi-label" id="kpi-income-label">Einnahmen</div>
+          <div class="kpi-value income" id="kpi-income">–</div>
+          <div class="kpi-sub">Klicken für Details</div>
+          <div class="kpi-breakdown" id="kpi-income-breakdown" hidden></div>
+        </div>
+        <div class="kpi-card kpi-clickable" id="kpi-expenses-card">
+          <div class="kpi-label" id="kpi-expenses-label">Ausgaben</div>
+          <div class="kpi-value expense" id="kpi-expenses">–</div>
+          <div class="kpi-sub">Klicken für Details</div>
+          <div class="kpi-breakdown" id="kpi-expenses-breakdown" hidden></div>
+        </div>
+        <div class="kpi-card" id="kpi-balance-card">
+          <div class="kpi-label" id="kpi-balance-label">Saldo</div>
+          <div class="kpi-value" id="kpi-balance">–</div>
+          <div class="kpi-sub" id="kpi-balance-sub"></div>
+          <div class="balance-form" id="balance-form" hidden>
+            <input type="number" step="0.01" id="balance-input" placeholder="Kontostand (€)">
+            <input type="date" id="balance-date-input">
+            <button class="btn btn-ghost" id="balance-save-btn" type="button">Speichern</button>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi-count-label">Buchungen</div>
+          <div class="kpi-value" id="kpi-count">–</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ausgaben nach Kategorie</h3>
+          <div class="chart-wrap">
+            <canvas id="chart-donut"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Budget-Fortschritt</h3>
+          <div id="budget-list" class="budget-list"></div>
+        </div>
+      </div>
+
+      <div class="card" id="top-expenses-card">
+        <h3>Top 5 Ausgaben</h3>
+        <table class="table" id="top-expenses-table">
+          <thead>
+            <tr><th>Datum</th><th>Empfänger</th><th>Kategorie</th><th class="num">Betrag</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VERLAUF -->
+    <section id="tab-history" class="tab-panel">
+      <div class="panel-header">
+        <h2>Verlauf</h2>
+      </div>
+
+      <div class="card">
+        <h3>Einnahmen &amp; Ausgaben über Zeit</h3>
+        <div class="chart-wrap chart-wrap-wide">
+          <canvas id="chart-history"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Jahresvergleich (Ausgaben pro Monat)</h3>
+        <div class="chart-wrap chart-wrap-wide">
+          <canvas id="chart-yearcompare"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h3>Kalender-Heatmap</h3>
+          <select id="calendar-year"></select>
+        </div>
+        <div id="calendar-heatmap" class="calendar-heatmap"></div>
+        <div class="legend">
+          <span>weniger</span>
+          <span class="legend-swatch lvl-0"></span>
+          <span class="legend-swatch lvl-1"></span>
+          <span class="legend-swatch lvl-2"></span>
+          <span class="legend-swatch lvl-3"></span>
+          <span class="legend-swatch lvl-4"></span>
+          <span>mehr Ausgaben</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOS & VERTRÄGE -->
+    <section id="tab-abos" class="tab-panel">
+      <div class="panel-header">
+        <h2>Abos &amp; Verträge</h2>
+        <div class="abo-total">Monatliche Belastung gesamt: <strong id="abo-total">–</strong></div>
+      </div>
+      <div class="card">
+        <table class="table" id="abos-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Kategorie</th>
+              <th>Rhythmus</th>
+              <th class="num">Betrag</th>
+              <th>Letzte Buchung</th>
+              <th>Nächste erwartet</th>
+              <th>Kündigen?</th>
+              <th>Notiz</th>
+              <th>Aktion</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="abo-manual-add"></div>
+      </div>
+    </section>
+
+    <!-- BUCHUNGEN -->
+    <section id="tab-transactions" class="tab-panel">
+      <div class="panel-header">
+        <h2>Buchungen</h2>
+      </div>
+      <div class="filters">
+        <input type="search" id="tx-search" placeholder="Suche (Empfänger, Verwendungszweck...)">
+        <select id="tx-category"><option value="">Alle Kategorien</option></select>
+        <select id="tx-month"><option value="">Alle Monate</option></select>
+      </div>
+      <div class="card">
+        <table class="table" id="tx-table">
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Empfänger</th>
+              <th>Verwendungszweck</th>
+              <th class="num">Betrag</th>
+              <th>Kategorie</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="pagination">
+          <button id="tx-prev" class="btn btn-ghost">‹ Zurück</button>
+          <span id="tx-page-info"></span>
+          <button id="tx-next" class="btn btn-ghost">Weiter ›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPFEHLUNGEN -->
+    <section id="tab-empfehlungen" class="tab-panel">
+      <div class="panel-header">
+        <h2>Empfehlungen</h2>
+      </div>
+
+      <div id="empfehlungen-unavailable" class="empty-state" hidden>
+        <p id="empfehlungen-unavailable-text"></p>
+      </div>
+
+      <div id="empfehlungen-content">
+
+        <div class="card">
+          <div class="panel-header">
+            <h3>Deine Empfehlungen</h3>
+            <button id="recommendations-refresh-btn" class="btn btn-primary">
+              <span class="spinner" id="recommendations-spinner" hidden></span>
+              <span id="recommendations-refresh-label">Empfehlungen aktualisieren</span>
+            </button>
+          </div>
+          <div id="recommendations-meta" class="last-updated"></div>
+          <div id="recommendations-list" class="recommendations-list"></div>
+        </div>
+
+        <div class="card" id="investment-education-card">
+          <h3>Geldanlage – Grundlagen</h3>
+          <div class="disclaimer-box">
+            Dies ist keine individuelle Finanz- oder Anlageberatung, sondern allgemeine Information.
+            Für persönliche Entscheidungen wende dich bitte an einen unabhängigen Finanzberater.
+          </div>
+
+          <div id="investment-note" class="investment-note" hidden></div>
+
+          <div class="education-grid">
+            <div class="education-item">
+              <h4>Was ist ein ETF?</h4>
+              <p>
+                Ein ETF (Exchange Traded Fund) ist ein börsengehandelter Fonds, der meist einen Index
+                (z. B. einen breiten Aktienindex) nachbildet. Mit einem ETF investierst du automatisch
+                in viele Unternehmen gleichzeitig, statt einzelne Aktien auszuwählen.
+              </p>
+            </div>
+            <div class="education-item">
+              <h4>Was ist ein Sparplan?</h4>
+              <p>
+                Bei einem Sparplan investierst du regelmäßig (z. B. monatlich) einen festen Betrag,
+                statt einmalig eine große Summe anzulegen. Das glättet Kursschwankungen über die Zeit
+                (sogenannter Durchschnittskosteneffekt) und eignet sich für langfristigen Vermögensaufbau.
+              </p>
+            </div>
+            <div class="education-item">
+              <h4>Was bedeutet Risikostreuung (Diversifikation)?</h4>
+              <p>
+                Diversifikation bedeutet, das eigene Geld auf viele verschiedene Anlagen zu verteilen
+                (z. B. unterschiedliche Branchen, Länder, Anlageklassen), damit die Entwicklung einer
+                einzelnen Anlage das Gesamtergebnis nicht zu stark beeinflusst.
+              </p>
+            </div>
+            <div class="education-item">
+              <h4>Risiko &amp; Anlagehorizont</h4>
+              <p>
+                Geldanlagen mit höherer erwarteter Rendite (z. B. Aktien-ETFs) schwanken in der Regel
+                stärker im Wert. Je länger der Anlagehorizont, desto eher können kurzfristige
+                Schwankungen ausgeglichen werden. Geld, das kurzfristig benötigt wird, gehört eher
+                auf ein Tagesgeldkonto als in schwankungsreiche Anlagen.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="chatbot-card">
+          <h3>Finanz-Chat</h3>
+          <p class="myfinances-intro">
+            Frag z. B. „Wie viel habe ich im Mai für Lebensmittel ausgegeben?“, „Zeig mir alle Buchungen
+            von Netflix“ oder „Was ist ein ETF?“.
+          </p>
+          <div id="chatbot-history" class="chatbot-history"></div>
+          <form id="chatbot-form" class="chatbot-input-row">
+            <input type="text" id="chatbot-input" placeholder="Frage eingeben..." autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="chatbot-send-btn">Senden</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MYFINANCES -->
+    <section id="tab-myfinances" class="tab-panel">
+      <div class="panel-header">
+        <h2>MyFinances</h2>
+        <span class="last-updated" id="myfinances-saved-hint"></span>
+      </div>
+      <p class="myfinances-intro">
+        Eigene Haushaltsrechnung: Trage hier manuell ein, was du im Monat einnimmst, ausgibst und sparst –
+        unabhängig von den importierten Kontoauszügen. So siehst du sofort, wie viel am Monatsende übrig bleibt.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Einnahmen</h3>
+          <div class="myfinances-fields" id="myfinances-income-fields"></div>
+        </div>
+        <div class="card">
+          <h3>Ausgaben &amp; Sparen</h3>
+          <div class="myfinances-fields" id="myfinances-expense-fields"></div>
+          <div class="myfinances-fields myfinances-savings-field" id="myfinances-savings-field"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Einnahmen gesamt</div>
+          <div class="kpi-value income" id="myfinances-total-income">–</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ausgaben gesamt</div>
+          <div class="kpi-value expense" id="myfinances-total-expenses">–</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sparen</div>
+          <div class="kpi-value" id="myfinances-total-savings">–</div>
+        </div>
+        <div class="kpi-card" id="myfinances-rest-card">
+          <div class="kpi-label">Rest am Monatsende</div>
+          <div class="kpi-value" id="myfinances-rest">–</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Verteilung der Einnahmen</h3>
+        <div class="chart-wrap">
+          <canvas id="chart-myfinances"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

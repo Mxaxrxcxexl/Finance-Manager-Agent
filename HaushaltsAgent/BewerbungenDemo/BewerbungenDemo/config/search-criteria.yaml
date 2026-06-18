@@ -1,0 +1,38 @@
+version: 1
+updated_at: 2026-06-11
+
+must_have:
+  roles: []
+  locations: []
+  remote_options: []
+  employment_types: []
+  languages: []
+
+nice_to_have:
+  industries: []
+  company_types: []
+  technologies_or_topics: []
+
+exclude:
+  roles: []
+  companies: []
+  keywords: []
+
+constraints:
+  max_commute_minutes: null
+  minimum_salary_eur_gross: null
+  earliest_start_date: null
+  work_authorization: ""
+
+search:
+  target_new_results_per_round: 15
+  freshness_days: 30
+  preferred_sources: []
+
+scoring:
+  role_fit: 30
+  skill_fit: 25
+  location_fit: 15
+  growth_fit: 15
+  company_fit: 10
+  evidence_quality: 5

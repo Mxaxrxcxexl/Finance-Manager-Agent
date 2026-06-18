@@ -1,0 +1,20 @@
+{
+  "_comment": "Zentrale Kategorienliste. 'type' steuert, ob eine Kategorie als Einnahme oder Ausgabe gewertet wird. 'color' wird im Kreisdiagramm verwendet, 'icon' (Emoji) ueberall sonst als visuelle Kennzeichnung der Kategorie. 'description' wird als Tooltip angezeigt und erklaert kurz, was unter die Kategorie faellt.",
+  "categories": [
+    { "name": "Miete & Wohnen", "type": "expense", "color": "#6366f1", "icon": "🏠", "description": "Miete, Nebenkosten, Strom, Gas, Heizung, Internet/Telefon und sonstige Wohnkosten." },
+    { "name": "Lebensmittel", "type": "expense", "color": "#22c55e", "icon": "🛒", "description": "Einkaeufe im Supermarkt, Discounter, Drogerie und auf dem Markt fuer den taeglichen Bedarf." },
+    { "name": "Freizeit & Restaurants", "type": "expense", "color": "#f97316", "icon": "🍽️", "description": "Restaurants, Cafes, Lieferdienste, Ausgehen, Hobbys, Reisen und sonstige Freizeitaktivitaeten." },
+    { "name": "Mobilitaet", "type": "expense", "color": "#0ea5e9", "icon": "🚗", "description": "Tanken, ÖPNV-Tickets, Bahn, Carsharing, Kfz-Versicherung/-Steuer, Reparaturen und Parken." },
+    { "name": "Versicherung", "type": "expense", "color": "#8b5cf6", "icon": "🛡️", "description": "Versicherungsbeitraege wie Haftpflicht-, Hausrat-, Kranken- oder Lebensversicherung." },
+    { "name": "Abo & Mitgliedschaft", "type": "expense", "color": "#ec4899", "icon": "🔁", "description": "Wiederkehrende Abos und Mitgliedschaften, z.B. Streaming, Fitnessstudio, Zeitschriften oder Vereine." },
+    { "name": "Gesundheit", "type": "expense", "color": "#14b8a6", "icon": "💊", "description": "Arzt- und Zahnarztkosten, Apotheke, Medikamente, Brille/Kontaktlinsen und sonstige Gesundheitsausgaben." },
+    { "name": "Shopping", "type": "expense", "color": "#eab308", "icon": "🛍️", "description": "Kleidung, Elektronik, Moebel und sonstige Einkaeufe ausserhalb von Lebensmitteln." },
+    { "name": "Bargeld", "type": "expense", "color": "#a3a3a3", "icon": "💵", "description": "Bargeldabhebungen am Automaten, deren genaue Verwendung nicht weiter aufgeschluesselt wird." },
+    { "name": "Bildung", "type": "expense", "color": "#84cc16", "icon": "🎓", "description": "Kurse, Seminare, Studiengebuehren, Bücher und sonstige Aus- und Weiterbildungskosten." },
+    { "name": "Sparen & Anlage", "type": "transfer", "color": "#06b6d4", "icon": "💰", "description": "Ueberweisungen auf Spar-, Tagesgeld- oder Depotkonten - kein Verbrauch, sondern Vermoegensaufbau." },
+    { "name": "Gehalt", "type": "income", "color": "#16a34a", "icon": "💼", "description": "Regelmaessiges Gehalt bzw. Lohn aus deinem Hauptjob." },
+    { "name": "Nebeneinkünfte", "type": "income", "color": "#0d9488", "icon": "🪙", "description": "Zusaetzliche Einnahmen, z.B. aus Nebenjobs, Freelance-Taetigkeiten oder Verkaeufen." },
+    { "name": "Sonstige Einnahmen", "type": "income", "color": "#65a30d", "icon": "📥", "description": "Sonstige Einnahmen wie Erstattungen, Geschenke oder einmalige Zahlungen." },
+    { "name": "Sonstiges", "type": "expense", "color": "#64748b", "icon": "📦", "description": "Buchungen, die sich keiner anderen Kategorie zuordnen lassen." }
+  ]
+}

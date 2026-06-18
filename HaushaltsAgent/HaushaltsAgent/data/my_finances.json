@@ -1,0 +1,14 @@
+{
+  "income": {
+    "gehalt": 1200,
+    "nebeneinkuenfte": 230,
+    "sonstige_einnahmen": 0
+  },
+  "expenses": {
+    "wohnen": 400,
+    "lebenshaltung": 450,
+    "mobilitaet": 120,
+    "abos_sonstiges": 300
+  },
+  "savings": 100
+}

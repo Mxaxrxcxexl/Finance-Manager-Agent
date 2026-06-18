@@ -1,0 +1,203 @@
+{
+  "abos": [
+    {
+      "payee_normalized": "milad morgos",
+      "display_name": "Milad Morgos",
+      "category": "Miete & Wohnen",
+      "rhythm": "monthly",
+      "amount": -400.0,
+      "occurrences": 6,
+      "first_date": "2025-12-29",
+      "last_date": "2026-05-26",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 4800.0,
+      "next_expected_date": "2026-06-25",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "db vertrieb gmbh europa allee",
+      "display_name": "Db Vertrieb Gmbh Europa",
+      "category": "Mobilitaet",
+      "rhythm": "monthly",
+      "amount": -63.0,
+      "occurrences": 6,
+      "first_date": "2026-01-05",
+      "last_date": "2026-06-02",
+      "median_interval_days": 29,
+      "estimated_yearly_cost": 756.0,
+      "next_expected_date": "2026-07-01",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "egym wellpass gmbh",
+      "display_name": "Egym Wellpass",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -32.13,
+      "occurrences": 6,
+      "first_date": "2026-01-07",
+      "last_date": "2026-06-09",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 385.56,
+      "next_expected_date": "2026-07-09",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "openai ireland limited",
+      "display_name": "Openai Ireland Limited",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -23.0,
+      "occurrences": 4,
+      "first_date": "2026-01-08",
+      "last_date": "2026-04-08",
+      "median_interval_days": 29,
+      "estimated_yearly_cost": 276.0,
+      "next_expected_date": "2026-05-07",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "netflix services germany gmbh aaron bernstein platz",
+      "display_name": "Netflix Services Germany Gmbh",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -19.99,
+      "occurrences": 6,
+      "first_date": "2025-12-15",
+      "last_date": "2026-05-13",
+      "median_interval_days": 29,
+      "estimated_yearly_cost": 239.88,
+      "next_expected_date": "2026-06-11",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "spotify regeringsgatan stockholm",
+      "display_name": "Spotify Regeringsgatan Stockholm",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -12.99,
+      "occurrences": 6,
+      "first_date": "2025-12-30",
+      "last_date": "2026-06-01",
+      "median_interval_days": 31,
+      "estimated_yearly_cost": 155.88,
+      "next_expected_date": "2026-07-02",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "amazon eu s a r l niederlassung deutschland",
+      "display_name": "Amazon Eu S A",
+      "category": "Shopping",
+      "rhythm": "monthly",
+      "amount": -8.99,
+      "occurrences": 5,
+      "first_date": "2026-01-08",
+      "last_date": "2026-05-08",
+      "median_interval_days": 29.5,
+      "estimated_yearly_cost": 107.88,
+      "next_expected_date": "2026-06-07",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "sv gebaeudeversicherung",
+      "display_name": "Sv Gebaeudeversicherung",
+      "category": "Versicherung",
+      "rhythm": "monthly",
+      "amount": -8.85,
+      "occurrences": 6,
+      "first_date": "2026-01-02",
+      "last_date": "2026-06-01",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 106.2,
+      "next_expected_date": "2026-07-01",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "hueseyin asrin seven",
+      "display_name": "Hueseyin Asrin Seven",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -5.0,
+      "occurrences": 6,
+      "first_date": "2026-01-05",
+      "last_date": "2026-06-03",
+      "median_interval_days": 29,
+      "estimated_yearly_cost": 60.0,
+      "next_expected_date": "2026-07-02",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "entgeltabrechnung siehe anlage",
+      "display_name": "Entgeltabrechnung Siehe Anlage",
+      "category": "Sonstiges",
+      "rhythm": "monthly",
+      "amount": -4.48,
+      "occurrences": 6,
+      "first_date": "2025-12-30",
+      "last_date": "2026-05-29",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 53.7,
+      "next_expected_date": "2026-06-28",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    },
+    {
+      "payee_normalized": "igm stuttgart",
+      "display_name": "Igm Stuttgart",
+      "category": "Abo & Mitgliedschaft",
+      "rhythm": "monthly",
+      "amount": -3.0,
+      "occurrences": 6,
+      "first_date": "2026-01-07",
+      "last_date": "2026-06-09",
+      "median_interval_days": 30,
+      "estimated_yearly_cost": 36.0,
+      "next_expected_date": "2026-07-09",
+      "kuendigen": false,
+      "note": "",
+      "accounts": [
+        "DE65603501301001254610"
+      ]
+    }
+  ],
+  "total_monthly_cost": 581.43
+}
